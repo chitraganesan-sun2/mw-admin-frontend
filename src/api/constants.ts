@@ -128,6 +128,12 @@ export const endpoints: EndpointProps = {
     sessions: "admin/dashboard/sessions",
   },
 
+  // Every session request / posting and the emails sent, by tab (scheduled | instant | wingtime | emails).
+  tracker: (tab: string, status: string, search: string, page: number, size: number) =>
+    `admin/tracker/${tab}?page=${page}&size=${size}${status ? `&status=${encodeURIComponent(status)}` : ""}${
+      search ? `&search=${encodeURIComponent(search)}` : ""
+    }`,
+
   // Who did what in the admin portal (admins only), and how sessions are going per the feedback answers.
   auditLog: "admin/audit-log",
   feedback: {

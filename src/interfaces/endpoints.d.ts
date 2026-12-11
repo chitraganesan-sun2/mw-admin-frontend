@@ -119,6 +119,7 @@ type EndpointProps = {
     summary: string;
     sessions: string;
   };
+  tracker: (tab: string, status: string, search: string, page: number, size: number) => string;
   auditLog: string;
   feedback: {
     summary: string;

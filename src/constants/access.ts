@@ -44,6 +44,7 @@ const PAGE_PERMISSIONS: Array<{ prefix: string; permission: Permission | null }>
   { prefix: "/hiring", permission: "hiring.read" },
   { prefix: "/profile-changes", permission: "profile_changes.review" },
   { prefix: "/matching", permission: "matching.manage" },
+  { prefix: "/tracker", permission: "applications.read" },
   { prefix: "/reports", permission: "reports.manage" },
   { prefix: "/session-feedback", permission: "reports.manage" },
   { prefix: "/resources", permission: "resources.manage" },

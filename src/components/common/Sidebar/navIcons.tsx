@@ -11,6 +11,7 @@ import {
   FiFlag,
   FiHeadphones,
   FiHome,
+  FiInbox,
   FiLayers,
   FiList,
   FiMail,
@@ -46,6 +47,7 @@ const ICONS: Record<NavIconKey, ReactNode> = {
   tutorials: <FiLayers />,
   lov: <FiList />,
   audit: <FiClipboard />,
+  tracker: <FiInbox />,
 };
 
 export const navIcon = (key: NavIconKey): ReactNode => ICONS[key] ?? <FiAward />;

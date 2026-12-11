@@ -23,7 +23,8 @@ export type NavIconKey =
   | "notifications"
   | "tutorials"
   | "lov"
-  | "audit";
+  | "audit"
+  | "tracker";
 
 export interface NavItem {
   href: string;
@@ -66,6 +67,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Safety & review",
     items: [
       { href: "/safety", text: "Safety Monitoring", icon: "safety", keywords: ["analysis", "chats", "red alert", "transcripts"] },
+      { href: "/tracker", text: "Session Tracker", icon: "tracker", keywords: ["requests", "posted", "unclaimed", "claimed", "instant", "emails", "sent", "match"] },
       { href: "/wingtime", text: "WingTime", icon: "wingtime", flag: "wingtime", keywords: ["recordings", "groups", "publish"] },
       { href: "/reports", text: "Member Reports", icon: "reports", keywords: ["flagged", "moderation", "abuse"] },
       { href: "/session-feedback", text: "Session Feedback", icon: "feedback", keywords: ["helpful", "goal", "ratings"] },
