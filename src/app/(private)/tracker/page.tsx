@@ -113,7 +113,8 @@ export default function TrackerPage() {
     staleTime: 0,
     queryFn: async (): Promise<TrackerPage> => {
       const res: any = await GET_API(endpoints.tracker(tab, status, query, page, pageSize));
-      return res?.data ?? { items: [], total: 0 };
+      // The API wraps the page in {success, data}, and the axios response wraps that body in .data.
+      return res?.data?.data ?? { items: [], total: 0 };
     },
   });
 
