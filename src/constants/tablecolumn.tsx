@@ -263,7 +263,8 @@ const getPersonColumns = (
       title: "Actions",
       key: "actions",
       width: onRemind ? 210 : 130,
-      fixed: "right" as const,
+      // Not pinned: a pinned Actions column slid over the Approval/status column on narrower windows and hid it
+      // (Dec-26 feedback). It scrolls with the row now, so no column is ever covered.
       align: "right" as const,
       // Fixed-width slots (Remind | View | Delete) so every row lines up whatever mix of actions it has: an empty slot
       // keeps its space instead of shifting the other buttons.
