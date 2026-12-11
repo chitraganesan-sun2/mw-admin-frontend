@@ -30,7 +30,7 @@ Next.js (App Router) internal staff console for **Melody Wings**: application ap
 |---|---|
 | Home | `/dashboard` (real numbers from `admin/dashboard/summary`), `/support` |
 | People | `/volunteer`, `/learner` (approval queues, text search, CSV export), `/matching`, `/profile-changes`, `/hiring`, `/accounts` |
-| Safety and review | `/safety` (+ `analytics`, `compare`, `upload`, `google-drive`, `report/[id]`), `/wingtime`, `/reports`, `/session-feedback` |
+| Safety and review | `/safety` (+ `analytics`, `compare`, `upload`, `google-drive`, `report/[id]`), `/tracker` (every session request and the emails sent), `/wingtime`, `/reports`, `/session-feedback` |
 | Content | `/community`, `/resources`, `/tutorial-links` |
 | Outreach and money | `/donations`, `/broadcast`, `/notifications` |
 | Settings | `/list-of-values` (incl. Skills), `/audit-log` |
@@ -38,6 +38,7 @@ Next.js (App Router) internal staff console for **Melody Wings**: application ap
 ## Conventions worth knowing
 
 - **Writes are double-click safe.** Use `useGuardedMutation` instead of `useMutation`, or `useInFlight` / `createInFlightGuard` (`src/utils/inflight.ts`) around a handler. `api-client.ts` additionally shares one network call between identical state-changing requests that are in flight together.
+- **Check the response envelope before unwrapping.** `GET_API` returns the axios response, so `res.data` is the API body. Some endpoints return the payload directly, others wrap it as `{success, data}` (the tracker does), in which case the page is `res.data.data`. Reading one level too shallow renders an empty table with no error, so open the page against seeded data after wiring a new endpoint.
 - **A failed load must not look empty.** Show `ErrorMsg` with a message and `onRetry` (`src/components/common/Messages/ErrorMsg`).
 - **Query strings** are built with `buildQuery` / `withQuery` (`src/utils/query.ts`) so user text is encoded.
 - **URLs from API data** go through `safeHref` before becoming an `href`; admin-typed URLs are checked with `isHttpUrl`.
@@ -62,7 +63,9 @@ npm run test:unit            # node --test over tests/unit (pure logic: access m
 NEXT_PUBLIC_API_URL=http://localhost:8080 npx next build   # type-checks; this is the CI gate
 ```
 
-`npm run lint` does not work yet: the repo has no ESLint config or dependency. CI therefore gates on the unit tests and `next build`.
+On Windows `npm run test:unit` can print nothing (cmd does not expand the glob); run `node --experimental-strip-types --test tests/unit/*.test.ts` directly. `npm run lint` does not work yet: the repo has no ESLint flat config. CI therefore gates on the unit tests and `next build`; also run `npx tsc --noEmit`.
+
+**Against a local backend:** start the backend's Docker dev stack (`melody-wings-backend/DEV.md`), then run this app on port **3001** (the only other origin the dev backend's CORS allows): `npx next dev -p 3001`. Fetch an admin JWT with `POST http://localhost:8080/api/v1/dev/admin-login` (`{"username":"admin"}`) and set it as the `token` cookie (plus `lastActivity=<now ms>`) on `localhost:3001`. The seed also creates `admin` and support accounts whose passwords come from `utilities/seed_guard.py` (`admin_passwords`), if you want to use the login form instead.
 
 ## Known gaps
 
